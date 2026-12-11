@@ -97,7 +97,7 @@ Kubernetes manifests, ArgoCD applications, and Envoy Gateway configuration for t
    # Restart broadcaster if it's currently running
    kubectl rollout restart deployment broadcaster -n production
    ```
-7. Config ConfigMaps for environments (`/overlays`) - `BACKEND_BASE_URL`, `PROXY_URL` (Telegram proxy), `ROUTE_SUFFIX` (URL suffix for a specific environment), etc.
+7. Config ConfigMaps for environments (`[./overlays](./overlays)`) - `BACKEND_BASE_URL`, `PROXY_URL` (Telegram proxy), `ROUTE_SUFFIX` (URL suffix for a specific environment), etc.
 
 ### Deploy with ArgoCD
 
