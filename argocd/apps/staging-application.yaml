@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_USERNAME/YOUR_REPO.git
+    repoURL: v-bulynkin/todo-app-config
     targetRevision: main
     path: overlays/staging
   destination:
