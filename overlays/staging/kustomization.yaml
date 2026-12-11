@@ -19,10 +19,10 @@ patches:
 images:
 - name: IMG_APP
   newName: bvadocker/todo-app
-  newTag: 3d08cdef316b30b1bd8b92f802a06b017b925fcb
+  newTag: 83a97b30d68ac7e412538204e0a995fbc4b56d09
 - name: IMG_BACKEND
   newName: bvadocker/todo-backend
-  newTag: 3d08cdef316b30b1bd8b92f802a06b017b925fcb
+  newTag: 83a97b30d68ac7e412538204e0a995fbc4b56d09
 - name: IMG_BROADCASTER
   newName: bvadocker/todo-broadcaster
-  newTag: 3d08cdef316b30b1bd8b92f802a06b017b925fcb
+  newTag: 83a97b30d68ac7e412538204e0a995fbc4b56d09
