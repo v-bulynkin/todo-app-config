@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: staging
+
+resources:
+- ../../base
+- route.yaml
+- pv.yaml
+- pvc.yaml
+
+# Disable broadcaster external service forwarding in staging
+patches:
+- path: configmap-patch.yaml
+  target:
+    kind: ConfigMap
+    name: todo-cm
+
+images:
+- name: IMG_APP
+  newName: bvadocker/todo-app
+  newTag: e4ddc40744eddf929d7b4c89e02a8935eb75da6e
+- name: IMG_BACKEND
+  newName: bvadocker/todo-backend
+  newTag: e4ddc40744eddf929d7b4c89e02a8935eb75da6e
+- name: IMG_BROADCASTER
+  newName: bvadocker/todo-broadcaster
+  newTag: e4ddc40744eddf929d7b4c89e02a8935eb75da6e

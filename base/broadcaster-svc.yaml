@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: broadcaster-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: broadcaster
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000

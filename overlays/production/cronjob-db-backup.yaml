@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: todo-db-backup
+spec:
+  schedule: "0 1 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: todo-db-backup
+            image: IMG_DB_BACKUP
+            command: ["/bin/sh", "-c"]
+            args:
+              - |
+                pg_dump -v postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME} > backup.sql
+                # AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY variables must be set
+                aws s3 cp backup.sql "s3://$S3_BUCKET_NAME/todo-app-$(date +'%F-%H-%M-%S').sql" --endpoint-url $S3_URL
+            env:
+            # Secret timeweb-s3 generates from Github actions
+            - name: AWS_ACCESS_KEY_ID           # S3 Access Key
+              valueFrom:
+                secretKeyRef:
+                  name: timeweb-s3
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY       # S3 Secret Access Key
+              valueFrom:
+                secretKeyRef:
+                  name: timeweb-s3
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: S3_BUCKET_NAME              # S3 bucket name
+              valueFrom:
+                secretKeyRef:
+                  name: timeweb-s3
+                  key: S3_BUCKET_NAME
+            - name: S3_URL                      # --endpoint-url
+              valueFrom:
+                secretKeyRef:
+                  name: timeweb-s3
+                  key: S3_URL
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-cm
+                  key: DB_HOST
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-cm
+                  key: DB_NAME
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-cm
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: todo-secret
+                  key: DB_PASSWORD
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-cm
+                  key: DB_PORT
+                

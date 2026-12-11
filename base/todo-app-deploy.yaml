@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-app
+  template:
+    metadata:
+      labels:
+        app: todo-app
+    spec:
+      volumes:
+        - name: cache-volume
+          persistentVolumeClaim:
+            claimName: todo-app-pvc
+      containers:
+        - name: todo-app
+          image: IMG_APP
+          imagePullPolicy: Always
+          volumeMounts:
+            - name: cache-volume
+              mountPath: /data
+          env:
+          - name: BACKEND_BASE_URL
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: BACKEND_BASE_URL
+          - name: ROUTE_SUFFIX
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: ROUTE_SUFFIX
+          - name: APP_PORT
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: APP_PORT
+          - name: CACHE_DIR
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: CACHE_DIR
+          - name: CACHE_FILE
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: CACHE_FILE
+          - name: META_FILE
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: META_FILE
+          - name: CACHE_DURATION
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: CACHE_DURATION
+          - name: IMAGES_BASEURL
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: IMAGES_BASEURL
+          - name: IMAGES_EXTENSION
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: IMAGES_EXTENSION
+          - name: TEMPLATE_IMAGE_URL
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: TEMPLATE_IMAGE_URL
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "300Mi"
+          livenessProbe:
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - wget --quiet --spider http://127.0.0.1:5000${ROUTE_SUFFIX}/
+          readinessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - wget --quiet --spider http://todo-backend-svc:5000${ROUTE_SUFFIX}/todos

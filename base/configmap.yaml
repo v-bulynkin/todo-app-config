@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-cm
+data:
+  BACKEND_BASE_URL: "http://k1:8081"
+  APP_PORT: "5000"
+  BACKEND_PORT: "5000"
+  CACHE_DIR: "/data"
+  CACHE_FILE: "cached_image.jpg"
+  META_FILE: "cache_meta.txt"
+  CACHE_DURATION: "600"
+  IMAGES_BASEURL: "https://yavuzceliker.github.io/sample-images/image-"
+  IMAGES_EXTENSION: "jpg"
+  TEMPLATE_IMAGE_URL: "/static/cached_img.jpg"
+  DB_HOST: "todo-pg-svc"
+  DB_NAME: "todo"
+  DB_USER: "postgres"
+  DB_PORT: "5432"
+  TODO_MAX_LENGTH: "140"
+
+  # Route prefix for this environment (empty for production, /staging for staging)
+  ROUTE_SUFFIX: ""
+
+  # NATS
+  NATS_URL: "nats://nats-svc:4222"
+  NATS_SUBJECT: "todo.events"
+  NATS_QUEUE: "broadcaster-queue"
+
+  # Broadcaster
+  BROADCASTER_PORT: "5000"
+  EXTERNAL_SERVICE_URL: "https://api.telegram.org/bot/sendMessage"
+  EXTERNAL_SERVICE_TIMEOUT: "5"
+  HEALTH_CHECK_INTERVAL: "30"
+  PROXY_URL: ""

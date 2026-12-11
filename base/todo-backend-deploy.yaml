@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-backend
+  template:
+    metadata:
+      labels:
+        app: todo-backend
+    spec:
+      containers:
+        - name: todo-backend
+          image: IMG_BACKEND
+          imagePullPolicy: Always
+          env:
+          - name: BACKEND_PORT
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: BACKEND_PORT
+          - name: ROUTE_SUFFIX
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: ROUTE_SUFFIX
+          - name: DB_HOST
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: DB_HOST
+          - name: DB_NAME
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: DB_NAME
+          - name: DB_USER
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: DB_USER
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: todo-secret
+                key: DB_PASSWORD
+          - name: DB_PORT
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: DB_PORT
+          - name: NATS_URL
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: NATS_URL
+          - name: NATS_SUBJECT
+            valueFrom:
+              configMapKeyRef:
+                name: todo-cm
+                key: NATS_SUBJECT
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "300Mi"
+          livenessProbe:
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - wget --quiet --spider http://127.0.0.1:5000${ROUTE_SUFFIX}/healthz
+          readinessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            exec:
+              command:
+                - /bin/sh
+                - '-c'
+                - nc -z $DB_HOST $DB_PORT

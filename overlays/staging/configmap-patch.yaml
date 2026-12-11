@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-cm
+data:
+  # Route prefix for staging
+  ROUTE_SUFFIX: "/staging"
+  # Disable broadcaster external service forwarding in staging
+  EXTERNAL_SERVICE_URL: ""
+  # No proxy needed in staging
+  PROXY_URL: ""
