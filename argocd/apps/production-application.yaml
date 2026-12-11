@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/v-bulynkin/todo-app-config.git
-    targetRevision: TARGET_REVISION
+    targetRevision: "4.10"
     path: overlays/production
   destination:
     server: https://kubernetes.default.svc
